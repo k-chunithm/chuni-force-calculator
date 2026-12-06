@@ -431,7 +431,7 @@ body {
 }
 
 /* スクリーンリーダー対応の視覚的非表示ユーティリティ */
-.visually-hidden:where(:not(:focus-within, :active)) {
+.visually-hidden {
   position: absolute !important;
   clip-path: inset(50%) !important;
   overflow: hidden !important;
@@ -476,6 +476,13 @@ body {
 .source-item {
   position: relative;
   display: flex;
+}
+
+.source-item input[type="radio"] {
+  -webkit-appearance: none;
+  appearance: none;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .source-option {
