@@ -39,9 +39,9 @@ export async function triggerImageGeneration() {
                     String(now.getHours()).padStart(2,'0') + ':' +
                     String(now.getMinutes()).padStart(2,'0');
 
-    const fetchImageAsBase64 = async (url) => {
-      try {
-        const res = await fetch(url);
+    const fetchImageAsBase64 = async (url, fallbackBustUrl = null) => {
+      const tryFetch = async (targetUrl, init = {}) => {
+        const res = await fetch(targetUrl, { mode: 'cors', ...init });
         if (!res.ok) return null;
         const blob = await res.blob();
         return await new Promise((resolve) => {
@@ -50,9 +50,40 @@ export async function triggerImageGeneration() {
           reader.onerror = () => resolve(null);
           reader.readAsDataURL(blob);
         });
-      } catch (e) {
-        return null;
+      };
+
+      try {
+        const b64 = await tryFetch(url);
+        if (b64) return b64;
+      } catch (_) {
+        // 初回取得失敗時はキャッシュバイパスURLで再試行へ進む
       }
+
+      if (fallbackBustUrl) {
+        try {
+          return await tryFetch(fallbackBustUrl, { cache: 'no-store' });
+        } catch (_) {
+          return null;
+        }
+      }
+      return null;
+    };
+
+    const defaultImgUrl = 'figs/favicon.png';
+    const defaultImgB64 = (await fetchImageAsBase64(defaultImgUrl)) || defaultImgUrl;
+    const jacketMemo = new Map();
+
+    const resolveJacketB64 = async (imgId) => {
+      if (!imgId) return defaultImgB64;
+      if (jacketMemo.has(imgId)) return jacketMemo.get(imgId);
+
+      // マイページの <img src> (no-cors) や過去の汚染済み immutable キャッシュと
+      // URL キーを完全に分離するため ?cors=1 を付与して取得する
+      const corsUrl = `${PROXY_URL}/jacket/${encodeURIComponent(imgId)}.webp?cors=1`;
+      const bustUrl = `${PROXY_URL}/jacket/${encodeURIComponent(imgId)}.webp?cors=${Date.now()}`;
+      const b64 = (await fetchImageAsBase64(corsUrl, bustUrl)) || defaultImgB64;
+      jacketMemo.set(imgId, b64);
+      return b64;
     };
 
     const fetchImagesInChunks = async (list, chunkSize) => {
@@ -60,11 +91,8 @@ export async function triggerImageGeneration() {
       for (let i = 0; i < list.length; i += chunkSize) {
         const chunk = list.slice(i, i + chunkSize);
         const chunkRes = await Promise.all(chunk.map(async (e) => {
-          const defaultImg = 'figs/favicon.png';
-          const rawUrl = e.img ? `${PROXY_URL}/jacket/${e.img}.webp` : defaultImg;
-          let b64 = await fetchImageAsBase64(rawUrl);
-          if (!b64 && e.img) b64 = 'figs/favicon.png';
-          return { ...e, jacketB64: b64 };
+          const jacketB64 = await resolveJacketB64(e.img);
+          return { ...e, jacketB64 };
         }));
         results.push(...chunkRes);
       }
@@ -251,6 +279,19 @@ export async function triggerImageGeneration() {
         ※本画像は非公式のものであり、株式会社SEGA様及びその関連会社とは一切関係ありません。
       </div>
     `;
+
+    // 全 <img> 要素のデコード完了を待ってからキャプチャを実行する
+    const imgElements = Array.from(captureArea.querySelectorAll('img'));
+    await Promise.all(imgElements.map((img) => {
+      if (typeof img.decode === 'function') {
+        return img.decode().catch(() => {});
+      }
+      if (img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }));
 
     const canvas = await html2canvas(captureArea, {
       scale: 2,
