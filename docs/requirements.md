@@ -8,7 +8,7 @@
 ### 1.2 目的・背景
 本システムは、音楽ゲーム「CHUNITHM」において、既存のレート計算とは異なる新しい実力指標「**CHUNIFORCE**」を算出・表示するWebアプリケーションである。
 
-CHUNIFORCEとは、SOUND VOLTEX の「VOLTFORCE」に着想を得た、プレイヤーの実力を数値化する指標である。従来のレートとは異なる計算式を用いることで、新たな角度からプレイヤーの実力を可視化する。
+CHUNIFORCEとは、SOUND VOLTEX の「VOLFORCE」に着想を得た、プレイヤーの実力を数値化する指標である。従来のレートとは異なる計算式を用いることで、新たな角度からプレイヤーの実力を可視化する。
 
 ### 1.3 動作環境
 
@@ -24,7 +24,7 @@ CHUNIFORCEとは、SOUND VOLTEX の「VOLTFORCE」に着想を得た、プレイ
 
 ## 2. 対象ユーザー
 
-- CHUNITHMをプレイしており、**chunirec** にスコアを**公開状態**で登録しているユーザー
+- CHUNITHMをプレイしており、**chunirec** または **ChuniSupport** にスコア・プレイヤーデータを**公開状態**で登録しているユーザー
 
 ---
 
@@ -34,32 +34,36 @@ CHUNIFORCEとは、SOUND VOLTEX の「VOLTFORCE」に着想を得た、プレイ
 
 | 要素 | 仕様 |
 |---|---|
-| ユーザーネーム入力フィールド | chunirecで使用しているユーザーネームをテキスト入力する |
-| 計算ボタン | クリックするとデータ取得・計算処理を開始する |
+| データ取得元セレクタ | `chunirec` / `ChuniSupport` の2択ラジオセグメントから取得元を選択（初期値は `chunirec`、選択状態と各ユーザーネームを `localStorage` に保持） |
+| ユーザーネーム入力フィールド | 選択中のサービスで使用しているユーザーネームをテキスト入力する（ログイン中は連携済みの自身のユーザーネームを自動入力・読み取り専用固定） |
+| 計算ボタン | クリックするとデータ取得・計算・画像生成処理を開始する |
 
-- **APIキャッシュ**：計算結果はlocalStorageに最大5分間キャッシュする。キャッシュHit時はAPIを叩かず即座に結果を表示する。
+- **APIキャッシュ**：計算結果はデータ取得元・ユーザーネーム単位（`chuniforce_cache_{source}_{username}`）でlocalStorageに最大5分間キャッシュする。キャッシュHit時はAPIを叩かず即座に結果を表示する。
 - **クールダウン**：API呼び出し成功後は30秒間、計算ボタンをカウントダウン表示にして無効化する。
 - **レートリミット対応**：
   - Worker からの `429` レスポンス時には、リトライ可能になるまでのカウントダウンを表示する。
   - 画像生成時などの大量リクエスト時は、通信を一定のチャンク（10件ごと等）に分割し、短時間での過剰なリクエストによる制限（429エラー）を回避する。
 
-### 3.2 chunirec API連携
+### 3.2 chunirec / ChuniSupport API連携
 
 - **通信方法**：Fetch API + Cloudflare Workers プロキシ経由
-- **取得対象**：ユーザーのMAS・ULT・EXP・ADV・BASスコア一覧、プロフィール（表示名）
-- **プロキシエンドポイント**：`https://chunirec-proxy.k-chunithm.workers.dev`
+- **取得対象**：ユーザーのMAS・ULT・EXP・ADV・BASスコア一覧、プロフィール（表示名・レーティング・称号等）
+- **プロキシエンドポイント**：
+  - chunirec：`https://chunirec-proxy.k-chunithm.workers.dev?path=...`
+  - ChuniSupport：`https://chunirec-proxy.k-chunithm.workers.dev/chunisupport/users/{username}`（`GET /v1/users/:username` を中継）
 - **取得難易度**：MASTER・ULTIMA・EXPERT・ADVANCED・BASIC（WORLD'S END等の特殊難易度は対象外）
-- **APIトークン**：Cloudflare Workers の環境変数（`CHUNIREC_TOKEN`）に保存。フロントエンドには記載しない
-- **`const`フィールドの扱い**：reiwa.f5.si から取得した値を最優先とし、次点で chunirec の `const` 値を使用する
+- **APIトークン**：Cloudflare Workers の環境変数（`CHUNIREC_TOKEN` / `CHUNISUPPORT_TOKEN`）に保存。フロントエンドには記載しない
+- **`const`・`img`フィールドの扱い**：reiwa.f5.si から取得した値（NFKC曲名正規化キーを含む）を最優先とし、次点で取得元APIの `const` / `img` 値を使用する
 
-### 3.3 ユーザー認証
+### 3.3 ユーザー認証・外部サービス連携
 
 アカウント機能をオプションとして提供する。登録・ログインは任意であり、未ログイン状態でもCHUNIFORCEの計算は利用可能。
 
 | 機能 | 仕様 |
 |---|---|
-| アカウント登録 | ユーザーネーム・メールアドレス・パスワードで登録（`POST /auth/register`） |
-| ログイン | ユーザーネーム・パスワードでJWT取得（`POST /auth/login`） |
+| アカウント登録 | データ取得元（`chunirec` / `chunisupport`）・外部ユーザーネーム・パスワードで登録（`POST /auth/register`）。同名アカウントIDが別サービスユーザーに取得済みの場合は任意のCHUNIFORCEアカウントIDを指定して登録可能 |
+| ログイン | アカウントID（または連携済みユーザーネーム）・パスワードでJWT取得（`POST /auth/login`） |
+| 外部サービス連携変更 | 設定画面（`setting.html`）から `chunirec` / `ChuniSupport` 両方のユーザーネームを追加・変更可能（`POST /user/settings`） |
 | ログアウト | JWTをlocalStorageから削除 |
 | パスワードリセット | メールアドレスを入力してリセット用リンクを受信（`POST /auth/reset-request`）、リンク先でパスワード更新（`POST /auth/reset-password`） |
 | アカウント削除 | ログイン状態で自分のアカウントを削除（`DELETE /user`） |
@@ -83,8 +87,11 @@ CHUNIFORCEとは、SOUND VOLTEX の「VOLTFORCE」に着想を得た、プレイ
 
 | フィールド | 内容 |
 |---|---|
-| `username` | ユーザーネーム（主キー） |
-| `display_name` | 表示名（chunirec のプロフィール名） |
+| `username` | CHUNIFORCEアカウントID（主キー） |
+| `chunirec_username` | 連携済み chunirec ユーザーネーム（任意） |
+| `chunisupport_username` | 連携済み ChuniSupport ユーザーネーム（任意） |
+| `primary_source` | 直近使用したデータ取得元（`'chunirec'` / `'chunisupport'`） |
+| `display_name` | 表示名（取得元サービスのプレイヤー名） |
 | `chuniforce` | 最新のCHUNIFORCE値 |
 | `best_avg` | ベスト枠50曲平均 |
 | `ajc_avg` | 理論値枠50曲平均 |
@@ -390,6 +397,20 @@ CHUNIFORCE の値に応じて **CLASS 1〜10** のエンブレム情報が割り
 
 ---
 
+### 8.1.2 ChuniSupport API
+
+| 項目 | 内容 |
+|---|---|
+| サービス名 | ChuniSupport（https://chunisupport.net/） |
+| APIドキュメント | https://docs.chunisupport.net/api/ |
+| 使用エンドポイント | `GET /v1/users/:username` |
+| プロキシ経由リクエスト例 | `https://chunirec-proxy.k-chunithm.workers.dev/chunisupport/users/{username}` |
+| APIトークン | Cloudflare Workers の環境変数 `CHUNISUPPORT_TOKEN`（`read` スコープ）に保存。フロントエンドには非公開 |
+| 取得データ | ユーザーのプロフィール（表示名・RATING・称号）および通常譜面（BAS〜ULT）のプレイ済みレコード一覧 |
+| 認証 | Cloudflare Workers がサーバー側で `Authorization: Bearer <CHUNISUPPORT_TOKEN>` を付与 |
+
+---
+
 ### 8.2 reiwa.f5.si（譜面定数データソース）
 
 | 項目 | 内容 |
@@ -429,8 +450,10 @@ getConstant(record):
 
 | メソッド | パス | 認証 | 説明 |
 |---|---|---|---|
+| GET | `/chunisupport/users/:username` | 不要 | ChuniSupport API プロキシ |
 | GET | `/user?name=` | 任意（本人のみ追加情報を取得） | ユーザーデータ取得 |
 | POST | `/user` | JWT必須（登録済みの場合） | ユーザーデータ登録・更新・履歴記録 |
+| POST | `/user/settings` | JWT必須 | 公開設定・メールアドレス・連携ユーザーネーム・パスワード更新 |
 | DELETE | `/user` | JWT必須 | アカウント削除 |
 | POST | `/auth/register` | 不要 | アカウント登録 |
 | POST | `/auth/login` | 不要 | ログイン・JWT発行 |
@@ -452,6 +475,7 @@ getConstant(record):
 | 変数名 | 内容 |
 |---|---|
 | `CHUNIREC_TOKEN` | chunirec APIトークン |
+| `CHUNISUPPORT_TOKEN` | ChuniSupport APIトークン（`read` 権限） |
 | `JWT_SECRET` | JWT署名・検証キー |
 | `RESEND_API_KEY` | Resend APIキー |
 | `ALLOWED_ORIGIN` | CORSで許可するオリジン（複数対応） |
@@ -465,6 +489,7 @@ getConstant(record):
 ---
 
 ## 10. 参考資料
+- [ChuniSupport API ドキュメント - docs.chunisupport.net](https://docs.chunisupport.net/api/)
 - [API v2.0 ドキュメント - chunirec.net](https://developer.chunirec.net/docs/v2.0/methods-records)
 - [楽曲情報API - reiwa.f5.si](https://reiwa.f5.si/api.html)
 - [VOLFORCEとは？ - p.eagate.573.jp](https://p.eagate.573.jp/game/sdvx/vi/howto/volforce.html)

@@ -1,6 +1,16 @@
 export const BEST_COUNT  = 50;
 export const TARGET_DIFFS = new Set(['MAS', 'ULT', 'EXP', 'ADV', 'BAS']);
 
+function lookupSongEntry(title, constMap = {}) {
+  if (!title || !constMap) return null;
+  if (constMap[title]) return constMap[title];
+  if (constMap._byNorm) {
+    const normKey = String(title).normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+    if (constMap._byNorm[normKey]) return constMap._byNorm[normKey];
+  }
+  return null;
+}
+
 export function normalizeDiff(raw) {
   const d = (raw || '').toUpperCase().trim();
   if (TARGET_DIFFS.has(d)) return d;
@@ -15,15 +25,16 @@ export function normalizeDiff(raw) {
 }
 
 export function filterRecords(records) {
-  return records.filter(r => normalizeDiff(r.diff) !== null);
+  return records.filter(r => normalizeDiff(r.diff ?? r.difficulty) !== null);
 }
 
 export function getConstant(r, constMap = {}) {
   const title = r.title ?? null;
-  const diff  = normalizeDiff(r.diff);
+  const diff  = normalizeDiff(r.diff ?? r.difficulty);
 
-  if (title && constMap[title]) {
-    const c = constMap[title][diff];
+  const entry = lookupSongEntry(title, constMap);
+  if (entry) {
+    const c = entry[diff];
     if (c != null) return c;
   }
 
@@ -123,12 +134,13 @@ export function getClassInfo(force) {
 
 export function calcChuniForce(records, constMap = {}) {
   const entries = records.map(r => {
-    const diff     = normalizeDiff(r.diff);
+    const diff     = normalizeDiff(r.diff ?? r.difficulty);
     const score    = parseInt(r.score, 10) || 0;
     const constant = getConstant(r, constMap);
     const lamp     = getLamp(r);
     const title    = r.title || r.music_title || '(不明)';
-    const img      = constMap[title]?.img || null;
+    const songMeta = lookupSongEntry(title, constMap);
+    const img      = songMeta?.img || r.img || null;
     const { force, scoreBonus, lampBonus } = calcSingleForce(score, constant, lamp);
     return { diff, score, constant, lamp, title, img, force, scoreBonus, lampBonus };
   });
@@ -140,10 +152,11 @@ export function calcChuniForce(records, constMap = {}) {
   const bestAvg = bestSum / BEST_COUNT;
 
   const theoryEntries = records.filter(r => parseInt(r.score, 10) === 1010000).map(r => {
-    const diff = normalizeDiff(r.diff);
+    const diff = normalizeDiff(r.diff ?? r.difficulty);
     const constant = getConstant(r, constMap);
     const title = r.title || r.music_title || '(不明)';
-    const img = constMap[title]?.img || null;
+    const songMeta = lookupSongEntry(title, constMap);
+    const img = songMeta?.img || r.img || null;
     const singleForce = Math.pow(constant / 15.0, 2) * 2;
     return { diff, title, constant, img, singleForce };
   });

@@ -30,6 +30,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     await updateSettings({ email }, token);
   });
 
+  // データ取得サービス連携の保存
+  const btnSaveSources = document.getElementById('btn-save-sources');
+  btnSaveSources?.addEventListener('click', async () => {
+    const chunirecUsername     = document.getElementById('setting-chunirec-username')?.value.trim() || '';
+    const chunisupportUsername = document.getElementById('setting-chunisupport-username')?.value.trim() || '';
+
+    if (!chunirecUsername && !chunisupportUsername) {
+      showStatus('chunirec または ChuniSupport の少なくとも一方は入力してください', true);
+      return;
+    }
+
+    btnSaveSources.disabled = true;
+    const origText = btnSaveSources.textContent;
+    btnSaveSources.textContent = '確認・保存中...';
+    try {
+      const ok = await updateSettings({ chunirecUsername, chunisupportUsername }, token, 'データ取得サービスの連携設定を更新しました');
+      if (ok) {
+        await loadCurrentSettings(username, token);
+      }
+    } finally {
+      btnSaveSources.disabled = false;
+      btnSaveSources.textContent = origText;
+    }
+  });
+
   // パスワード変更
   document.getElementById('btn-change-password')?.addEventListener('click', async () => {
     const currentPassword = document.getElementById('current-password').value;
@@ -146,10 +171,24 @@ function showDeleteModal(username, token) {
   });
 }
 
+function applyLinkBadge(badgeEl, linkedVal) {
+  if (!badgeEl) return;
+  if (linkedVal) {
+    badgeEl.textContent = '連携済み';
+    badgeEl.style.background = 'rgba(76, 175, 80, 0.2)';
+    badgeEl.style.color = '#81c784';
+  } else {
+    badgeEl.textContent = '未連携';
+    badgeEl.style.background = 'rgba(255, 152, 0, 0.2)';
+    badgeEl.style.color = '#ffb74d';
+  }
+}
+
 async function loadCurrentSettings(username, token) {
   try {
     const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(username)}`, {
-      headers: { Authorization: 'Bearer ' + token }
+      headers: { Authorization: 'Bearer ' + token },
+      cache: 'no-cache',
     });
     if (!res.ok) throw new Error('データ取得失敗');
     const data = await res.json();
@@ -159,7 +198,17 @@ async function loadCurrentSettings(username, token) {
     const badge        = document.getElementById('email-registration-badge');
     const emailText    = document.getElementById('current-email-text');
 
+    const crInput      = document.getElementById('setting-chunirec-username');
+    const csInput      = document.getElementById('setting-chunisupport-username');
+    const crBadge      = document.getElementById('badge-chunirec-status');
+    const csBadge      = document.getElementById('badge-chunisupport-status');
+
     if (publicToggle) publicToggle.checked = data.isPublic;
+
+    if (crInput) crInput.value = data.chunirecUsername || '';
+    if (csInput) csInput.value = data.chunisupportUsername || '';
+    applyLinkBadge(crBadge, data.chunirecUsername);
+    applyLinkBadge(csBadge, data.chunisupportUsername);
 
     if (badge && emailText) {
       if (data.email) {

@@ -72,7 +72,7 @@ export function initNavbar(isSubdirectory = false) {
       <h3>CHUNIFORCEとは？</h3>
       <p>「CHUNIFORCE」は、CHUNITHMにおける新たな非公式の実力指標です。<br>
       プレイヤーの実力をより多角的に測るため、他の音楽ゲームの実力指標（VOLFORCE等）に近い概念を採用しつつ、独自のランプ補正（AJC等）や理論値へのやり込み要素を加味しています。</p>
-      <p>本ツールはchunirec APIからスコアデータを取得し、以下の3つの要素を合算して最終的な総合値を算出します。</p>
+      <p>本ツールは <strong>chunirec API</strong> または <strong>ChuniSupport API</strong> からスコアデータを取得し、以下の3つの要素を合算して最終的な総合値を算出します。</p>
       <ul style="margin-left: 1.5rem; color: var(--text); line-height: 1.8; margin-bottom: 1rem;">
         <li><strong>ベスト枠 average：</strong>各譜面の定数・スコア・ランプから算出される単曲FORCEの上位50曲平均</li>
         <li><strong>理論値枠 average：</strong>達成した理論値（1,010,000点）楽曲における単曲AJC-FORCEの上位50曲平均</li>
@@ -83,17 +83,17 @@ export function initNavbar(isSubdirectory = false) {
     'modal-how': `
       <h3>使い方</h3>
       <ol style="margin-left: 1.5rem; color: var(--text); line-height: 1.8;">
-        <li>chunirec（<a href="https://chunirec.net" target="_blank" style="color:var(--accent3);">https://chunirec.net</a>）に登録し、チュウニズムネットからスコアデータを更新してください。</li>
-        <li>chunirecの「設定」で、スコアデータが「公開」設定になっていることを確認してください。</li>
-        <li>本サイトの検索窓に <strong>chunirecのユーザーネーム</strong> を入力し、「計算する」ボタンを押します。</li>
-        <li>計算結果とランキング詳細、CHUNIFORCE値が表示されます。「画像を生成」ボタンで結果をキャプチャしてSNS等でシェアできます！</li>
+        <li><strong>chunirec</strong>（<a href="https://chunirec.net" target="_blank" rel="noopener noreferrer" style="color:var(--accent3);">chunirec.net</a>）または <strong>ChuniSupport</strong>（<a href="https://chunisupport.net" target="_blank" rel="noopener noreferrer" style="color:var(--accent3);">chunisupport.net</a>）に登録し、CHUNITHM-NET からスコアデータを更新してください。</li>
+        <li>利用するサービスの「設定」で、スコア・プレイヤーデータが「公開」設定になっていることを確認してください。</li>
+        <li>計算ページの「データ取得元」で <strong>chunirec</strong> または <strong>ChuniSupport</strong> を選択し、ユーザーネームを入力して「計算 &amp; 画像生成」ボタンを押します。</li>
+        <li>計算結果とCHUNIFORCE値、生成画像が表示されます。アカウント登録を行うとマイページへの自動保存やランキング参加も可能です（設定画面から両方のサービスを連携することもできます）。</li>
       </ol>
     `,
     'modal-qa': `
       <h3>Q &amp; A</h3>
       <dl style="color: var(--text); line-height: 1.8;">
         <dt style="font-weight:bold; color:var(--accent); margin-top:0.8rem;">Q. ユーザーが見つからない/エラーが出る</dt>
-        <dd>A. ユーザーネームが間違っているか、chunirecのスコアが非公開設定になっている可能性があります。</dd>
+        <dd>A. 選択している「データ取得元（chunirec / ChuniSupport）」が正しいか、ユーザーネームに誤りがないか、また取得元サービス側でスコアが公開設定になっているかをご確認ください。</dd>
         <dt style="font-weight:bold; color:var(--accent); margin-top:0.8rem;">Q. 計算式はどうなっているの？</dt>
         <dd>A. 他の音楽ゲームの実力指標（VOLFORCE等）をベースにしつつ、CHUNITHM独自のランプ補正（AJC等）を加味しています。<br>さらに、「理論値枠」として、全難易度の中でスコアが理論値（1,010,000点）を満たす上位50曲に対し、譜面定数の累乗に基づいたFORCE値を算出し、その平均値をCHUNIFORCEに加算しています。また、MASおよびULT譜面の全理論値達成数に応じた小さな加算ボーナスも存在します。</dd>
         <dt style="font-weight:bold; color:var(--accent); margin-top:0.8rem;">Q. 新曲のデータが反映されない</dt>
@@ -101,10 +101,9 @@ export function initNavbar(isSubdirectory = false) {
         <dt style="font-weight:bold; color:var(--accent); margin-top:0.8rem;">Q. API のアクセス制限（Rate Limit）に達した。アクセスできるまでどれくらい時間がかかる？</dt>
         <dd>
           A. <strong>数分〜15分程度</strong>待つと再度利用できることが多いです。<br>
-          chunirec API はリクエスト数を <strong>APIトークンごと</strong> にカウントしています。
-          このツールでは全ユーザーが <strong>同じ1つのトークン</strong>（k_chunithmのトークン）を共有しているため、
-          アクセスが集中すると全員の合計リクエスト数がトークンの上限に達し、一時的に制限がかかります。<br>
-          しばらく時間をおいてから再度お試しください🙇
+          chunirec API および ChuniSupport API はリクエスト数を <strong>APIトークンごと</strong> にカウントしています。
+          このツールでは全ユーザーでサーバー側のトークンを共有しているため、アクセスが集中すると一時的に上限に達する場合があります。<br>
+          しばらく時間をおいてから再度お試しいただくか、もう一方のデータ取得元を連携済みの場合は切り替えてお試しください🙇
         </dd>
       </dl>
     `

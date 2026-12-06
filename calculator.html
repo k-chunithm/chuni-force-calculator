@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHUNIFORCE Calculator</title>
-  <meta name="description" content="CHUNITHMの新しい実力指標「CHUNIFORCE」を算出するWebツール。chunirecのスコアデータをもとに計算します。" />
+  <meta name="description" content="CHUNITHMの新しい実力指標「CHUNIFORCE」を算出するWebツール。chunirec または ChuniSupport のスコアデータをもとに計算します。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -30,22 +30,51 @@
     <!-- 入力カード -->
     <section class="card input-card">
       <h2 class="card-title"><span class="card-icon">🎵</span> プレイヤー検索</h2>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="username" class="form-label">chunirec ユーザーネーム</label>
-          <input
-            type="text"
-            id="username"
-            class="form-input"
-            placeholder="ユーザーネームを入力（例：k_chunithm）"
-            autocomplete="off"
-          />
-        </div>
-        <button id="btn-generate-img" class="calc-btn" type="button" style="background: var(--accent); color: #fff; border: none; padding: 0.85rem 1.5rem; font-size: 1rem;">
-          <span class="btn-text">計算 & 画像生成</span>
-        </button>
-      </div>
+      <form id="calc-form" novalidate>
+        <fieldset class="source-fieldset">
+          <legend class="source-legend">データ取得元</legend>
+          <div class="source-segmented">
+            <div class="source-item">
+              <input type="radio" id="source-chunirec" name="data-source" value="chunirec" class="visually-hidden" checked />
+              <label for="source-chunirec" class="source-option">
+                <span class="source-radio-dot" aria-hidden="true"></span>
+                <span>chunirec</span>
+              </label>
+            </div>
+            <div class="source-item">
+              <input type="radio" id="source-chunisupport" name="data-source" value="chunisupport" class="visually-hidden" />
+              <label for="source-chunisupport" class="source-option">
+                <span class="source-radio-dot" aria-hidden="true"></span>
+                <span>ChuniSupport</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="username" id="username-label" class="form-label">chunirec ユーザーネーム</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="form-input"
+              placeholder="ユーザーネームを入力（例：k_chunithm）"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="go"
+            />
+          </div>
+          <button id="btn-generate-img" class="calc-btn" type="submit" style="background: var(--accent); color: #fff; border: none; padding: 0.85rem 1.5rem; font-size: 1rem;">
+            <span class="btn-text">計算 &amp; 画像生成</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- 未連携サービスの案内 -->
+      <div id="unlinked-source-notice" class="source-unlinked-notice hidden" role="status"></div>
 
       <!-- 公開完了メッセージ -->
       <div id="publish-result-area" class="hidden" style="margin-top: 0.8rem; padding: 0.8rem 1rem; border-radius: 8px; background: rgba(0,229,255,0.08); border: 1px solid rgba(0,229,255,0.3); font-size: 0.9rem;">
@@ -53,7 +82,7 @@
       </div>
 
       <p class="form-note">
-        ※ chunirec でスコアを<strong>公開</strong>に設定しているユーザーのみ利用できます<br>
+        <span id="source-privacy-note">※ chunirec でスコアを<strong>公開</strong>に設定しているユーザーのみ利用できます</span><br>
         ※ 対象難易度：<span class="diff-pill mas">MAS</span> <span class="diff-pill ult">ULT</span> <span class="diff-pill exp">EXP</span> <span class="diff-pill adv">ADV</span> <span class="diff-pill bas">BAS</span>　（WORLD'S ENDは除外）
       </p>
     </section>
@@ -149,7 +178,7 @@
 
   <!-- ===== フッター ===== -->
   <footer class="site-footer">
-    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
+    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a>, <a href="https://chunisupport.net" target="_blank" rel="noopener noreferrer">ChuniSupport API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
     <p class="footer-note">本ツールは CHUNITHM 公式とは無関係のファンメイドツールです</p>
   </footer>
 

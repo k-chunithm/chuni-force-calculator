@@ -16,9 +16,9 @@
       padding: 2rem 1rem;
     }
     .auth-card {
-      background: var(--surface1); border: 1px solid var(--border);
+      background: var(--bg-card); border: 1px solid var(--border);
       border-radius: 16px; padding: 2.4rem 2rem;
-      width: 100%; max-width: 420px;
+      width: 100%; max-width: 450px;
       box-shadow: 0 8px 32px rgba(0,0,0,0.3);
     }
     .auth-title {
@@ -26,13 +26,13 @@
       background: linear-gradient(135deg, var(--accent3), var(--accent2));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-    .auth-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.8rem; }
+    .auth-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
     .auth-field { margin-bottom: 1.1rem; }
     .auth-field label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.35rem; }
-    .auth-field .field-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; }
+    .auth-field .field-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.5; }
     .auth-field input {
       width: 100%; padding: 0.75rem 1rem;
-      background: var(--surface2); border: 1px solid var(--border);
+      background: var(--bg-card2); border: 1px solid var(--border-hi);
       border-radius: 8px; color: var(--text); font-size: 1rem;
       font-family: inherit; outline: none; box-sizing: border-box;
       transition: border-color 0.2s;
@@ -63,7 +63,7 @@
     .auth-links a { color: var(--accent2); text-decoration: none; }
     .auth-links a:hover { text-decoration: underline; }
     .auth-sep { color: var(--text-muted); margin: 0 0.5rem; }
-    .strength-bar { height: 4px; border-radius: 2px; background: var(--surface2); margin-top: 6px; overflow: hidden; }
+    .strength-bar { height: 4px; border-radius: 2px; background: var(--bg-card2); margin-top: 6px; overflow: hidden; }
     .strength-bar-inner { height: 100%; width: 0; border-radius: 2px; transition: width 0.3s, background 0.3s; }
 
     .password-wrapper { position: relative; }
@@ -81,23 +81,54 @@
 
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-title">新規登録</div>
-      <div class="auth-subtitle">chunirec のユーザーネームでアカウントを作成します</div>
+      <h1 class="auth-title">新規登録</h1>
+      <div class="auth-subtitle">chunirec または ChuniSupport のユーザーネームでアカウントを作成します</div>
 
-      <form id="register-form" autocomplete="on">
+      <form id="register-form" autocomplete="on" novalidate>
+        <fieldset class="source-fieldset" style="margin-bottom: 1.2rem;">
+          <legend class="source-legend" style="font-size: 0.85rem;">データ取得元</legend>
+          <div class="source-segmented">
+            <div class="source-item">
+              <input type="radio" id="reg-source-chunirec" name="reg-source" value="chunirec" class="visually-hidden" checked />
+              <label for="reg-source-chunirec" class="source-option">
+                <span class="source-radio-dot" aria-hidden="true"></span>
+                <span>chunirec</span>
+              </label>
+            </div>
+            <div class="source-item">
+              <input type="radio" id="reg-source-chunisupport" name="reg-source" value="chunisupport" class="visually-hidden" />
+              <label for="reg-source-chunisupport" class="source-option">
+                <span class="source-radio-dot" aria-hidden="true"></span>
+                <span>ChuniSupport</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
         <div class="auth-field">
-          <label for="username">chunirec ユーザーネーム</label>
+          <label for="username" id="reg-username-label">chunirec ユーザーネーム</label>
           <input type="text" id="username" name="username" autocomplete="username"
-            placeholder="ユーザーネームを入力（例：k_chunithm）" spellcheck="false" />
-          <div class="field-note">chunirec に登録されているユーザーネームと一致する必要があります</div>
+            autocorrect="off" autocapitalize="none" spellcheck="false"
+            placeholder="ユーザーネームを入力（例：k_chunithm）" />
+          <div id="reg-username-note" class="field-note">chunirec に登録・公開設定されているユーザーネームを入力してください（後から設定画面でもう一方のサービスも追加連携できます）</div>
         </div>
+
+        <!-- 別サービスで同名のアカウントIDが既に使われていた場合のみ展開 -->
+        <div id="custom-account-id-field" class="auth-field hidden" style="padding: 0.85rem; border-radius: 8px; background: rgba(255, 171, 64, 0.08); border: 1px solid rgba(255, 171, 64, 0.35);">
+          <label for="account-id" style="color: var(--warning); font-weight: 600;">CHUNIFORCE アカウントID（ログイン・マイページURL用）</label>
+          <input type="text" id="account-id" name="account_id" autocomplete="off"
+            autocorrect="off" autocapitalize="none" spellcheck="false"
+            placeholder="例：yourname_cs" />
+          <div class="field-note">同じ名前のIDが既に別ユーザーに使用されているため、CHUNIFORCE 上で使う固有のID（半角英数字・<code>_</code>・<code>-</code>）を指定してください。</div>
+        </div>
+
         <div class="auth-field">
           <label for="password">パスワード</label>
           <div class="password-wrapper">
             <input type="password" id="password" name="password" autocomplete="new-password"
               placeholder="8文字以上" />
-            <button type="button" id="toggle-password" class="password-toggle" aria-label="パスワードを表示する">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="パスワードを表示する" aria-pressed="false">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             </button>
           </div>
           <div class="strength-bar"><div id="strength-bar" class="strength-bar-inner"></div></div>
@@ -107,15 +138,15 @@
           <div class="password-wrapper">
             <input type="password" id="confirm" name="confirm" autocomplete="new-password"
               placeholder="もう一度入力" />
-            <button type="button" id="toggle-confirm" class="password-toggle" aria-label="パスワードを確認用に表示する">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <button type="button" id="toggle-confirm" class="password-toggle" aria-label="パスワードを確認用に表示する" aria-pressed="false">
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
             </button>
           </div>
         </div>
         <button type="submit" id="reg-btn" class="auth-btn">アカウントを作成</button>
       </form>
 
-      <div id="auth-msg" class="auth-msg"></div>
+      <div id="auth-msg" class="auth-msg" role="alert"></div>
 
       <div class="auth-links">
         既にアカウントをお持ちの方は
@@ -127,7 +158,7 @@
   </div>
 
   <footer class="site-footer">
-    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
+    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a>, <a href="https://chunisupport.net" target="_blank" rel="noopener noreferrer">ChuniSupport API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
     <p class="footer-note">本ツールは CHUNITHM 公式とは無関係のファンメイドツールです</p>
   </footer>
 
@@ -139,12 +170,53 @@
       initNavbar();
     });
 
-    const params   = new URLSearchParams(location.search);
-    const preUser  = params.get('username') || '';
+    const SOURCE_TEXT = {
+      chunirec: {
+        name: 'chunirec',
+        label: 'chunirec ユーザーネーム',
+        placeholder: 'ユーザーネームを入力（例：k_chunithm）',
+        note: 'chunirec に登録・公開設定されているユーザーネームを入力してください（後から設定画面でもう一方のサービスも追加連携できます）',
+      },
+      chunisupport: {
+        name: 'ChuniSupport',
+        label: 'ChuniSupport ユーザーネーム',
+        placeholder: 'ChuniSupport のユーザーネームを入力',
+        note: 'ChuniSupport に登録・公開設定されているユーザーネームを入力してください（後から設定画面でもう一方のサービスも追加連携できます）',
+      },
+    };
+
+    const params    = new URLSearchParams(location.search);
+    const preUser   = params.get('username') || '';
+    const preSource = params.get('source') || localStorage.getItem('cf_selected_source') || 'chunirec';
     const linkLogin = document.getElementById('link-login');
 
+    const usernameInput   = document.getElementById('username');
+    const usernameLabel   = document.getElementById('reg-username-label');
+    const usernameNote    = document.getElementById('reg-username-note');
+    const customIdField   = document.getElementById('custom-account-id-field');
+    const accountIdInput  = document.getElementById('account-id');
+    const sourceRadios    = Array.from(document.querySelectorAll('input[name="reg-source"]'));
+
+    let selectedSource = preSource === 'chunisupport' ? 'chunisupport' : 'chunirec';
+
+    function syncSourceUI(src) {
+      selectedSource = src === 'chunisupport' ? 'chunisupport' : 'chunirec';
+      sourceRadios.forEach(r => { r.checked = (r.value === selectedSource); });
+      const info = SOURCE_TEXT[selectedSource];
+      usernameLabel.textContent = info.label;
+      usernameInput.placeholder = info.placeholder;
+      usernameNote.textContent  = info.note;
+    }
+
+    syncSourceUI(selectedSource);
+    sourceRadios.forEach(r => {
+      r.addEventListener('change', () => {
+        if (r.checked) syncSourceUI(r.value);
+      });
+    });
+
     if (preUser) {
-      document.getElementById('username').value = preUser;
+      usernameInput.value = preUser;
       if (linkLogin) linkLogin.href = `login.html?next=${encodeURIComponent(preUser)}`;
     }
 
@@ -166,9 +238,10 @@
       btn.addEventListener('click', () => {
         const isPw = input.type === 'password';
         input.type = isPw ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(isPw));
         btn.innerHTML = isPw 
-          ? '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
-          : '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+          ? '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>'
+          : '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
       });
     }
     setupPasswordToggle('password', 'toggle-password');
@@ -185,28 +258,53 @@
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const username = document.getElementById('username').value.trim().toLowerCase();
-      const password = document.getElementById('password').value;
-      const confirm  = document.getElementById('confirm').value;
+      const externalUsername = usernameInput.value.trim().toLowerCase();
+      const customAccountId  = !customIdField.classList.contains('hidden')
+        ? accountIdInput.value.trim().toLowerCase()
+        : '';
+      const accountId        = customAccountId || externalUsername;
+      const password         = pwInput.value;
+      const confirm          = document.getElementById('confirm').value;
 
-      if (!username || !password) { showMsg('すべての項目を入力してください'); return; }
-      if (password.length < 8)    { showMsg('パスワードは8文字以上にしてください'); return; }
-      if (password !== confirm)   { showMsg('パスワードが一致しません'); return; }
+      if (!externalUsername || !password) { showMsg('すべての項目を入力してください'); return; }
+      if (!customIdField.classList.contains('hidden') && !customAccountId) {
+        showMsg('CHUNIFORCE アカウントIDを入力してください');
+        accountIdInput.focus();
+        return;
+      }
+      if (password.length < 8)  { showMsg('パスワードは8文字以上にしてください'); return; }
+      if (password !== confirm) { showMsg('パスワードが一致しません'); return; }
 
       btn.disabled    = true;
       btn.textContent = '登録中…';
 
       try {
-        const result = await register(username, password);
+        const result = await register({
+          source: selectedSource,
+          externalUsername,
+          accountId,
+          password,
+        });
+
         if (result.ok) {
-          localStorage.setItem('cf_current_user', username);
-          showMsg('登録が完了しました！ツールページへ移動します…', false);
-          setTimeout(() => { location.href = `calculator.html`; }, 800);
+          const savedAccount = result.username || accountId;
+          localStorage.setItem('cf_current_user', savedAccount);
+          localStorage.setItem('cf_selected_source', selectedSource);
+          showMsg('登録が完了しました！計算ページへ移動します…', false);
+          setTimeout(() => { location.href = 'calculator.html'; }, 800);
+        } else if (result.code === 'ACCOUNT_ID_TAKEN') {
+          customIdField.classList.remove('hidden');
+          if (!accountIdInput.value) {
+            accountIdInput.value = `${externalUsername}_${selectedSource === 'chunisupport' ? 'cs' : 'cr'}`;
+          }
+          accountIdInput.focus();
+          showMsg(result.error || '同名のアカウントIDが既に使われています。別のCHUNIFORCEアカウントIDを指定してください。');
         } else if (result.status === 409 || result.code === 'ALREADY_REGISTERED') {
-          showMsg('このアカウントは既に登録されています。ログインしてください。');
-          setTimeout(() => { location.href = `login.html`; }, 1500);
+          showMsg(result.error || 'このアカウントは既に登録されています。ログインしてください。');
+          const nextParam = result.accountId || externalUsername;
+          setTimeout(() => { location.href = `login.html?next=${encodeURIComponent(nextParam)}`; }, 1500);
         } else if (result.status === 404) {
-          showMsg('chunirec にそのユーザーが見つかりません。ユーザーネームを確認してください。');
+          showMsg(result.error || `${SOURCE_TEXT[selectedSource].name} にそのユーザーが見つかりません。ユーザーネームと公開設定を確認してください。`);
         } else {
           showMsg(result.error || '登録に失敗しました');
         }

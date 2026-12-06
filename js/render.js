@@ -33,7 +33,7 @@ export function initRender() {
   bestCountBadge   = document.getElementById('best-count-badge');
   usernameBadge    = document.getElementById('result-username-badge');
 
-  calcBtn          = document.getElementById('calc-btn');
+  calcBtn          = document.getElementById('btn-generate-img') || document.getElementById('calc-btn');
 }
 
 function getRankInfo(score) {

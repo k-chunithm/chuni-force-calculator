@@ -61,23 +61,30 @@ export async function login(username, password) {
     body: JSON.stringify({ username, password }),
   });
   const data = await res.json();
-  if (data.token) saveToken(username, data.token);
-  return { ok: res.ok, status: res.status, ...data };
+  const resolvedUser = data.username || username;
+  if (data.token) saveToken(resolvedUser, data.token);
+  return { ok: res.ok, status: res.status, ...data, username: resolvedUser };
 }
 
 /**
  * 新規登録 API
- * @returns {{ success, token } | { error }}
+ * register(username, password) または register({ source, externalUsername, accountId, password }) に対応
+ * @returns {{ ok, status, success, token, username } | { error }}
  */
-export async function register(username, password) {
+export async function register(usernameOrPayload, password) {
+  const payload = typeof usernameOrPayload === 'object' && usernameOrPayload !== null
+    ? usernameOrPayload
+    : { username: usernameOrPayload, password };
+
   const res  = await fetch(`${PROXY_URL}/auth/register`, {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify(payload),
   });
   const data = await res.json();
-  if (data.token) saveToken(username, data.token);
-  return { ok: res.ok, status: res.status, ...data };
+  const resolvedUser = data.username || payload.accountId || payload.externalUsername || payload.username;
+  if (data.token && resolvedUser) saveToken(resolvedUser, data.token);
+  return { ok: res.ok, status: res.status, ...data, username: resolvedUser };
 }
 
 /**

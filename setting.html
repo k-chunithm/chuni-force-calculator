@@ -188,6 +188,32 @@
         </div>
       </section>
 
+      <!-- データ取得サービスの連携設定 -->
+      <section class="settings-section">
+        <h2>🔗 データ取得サービスの連携</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+          chunirec と ChuniSupport の両方を連携しておくと、計算ページでデータ取得元を自由に切り替えて計算・マイページ更新を行えます（少なくとも一方の連携が必要です）。
+        </p>
+
+        <div class="form-group">
+          <label for="setting-chunirec-username">
+            chunirec ユーザーネーム
+            <span id="badge-chunirec-status" style="margin-left: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 4px; font-weight: bold; font-size: 0.75rem;">読み込み中...</span>
+          </label>
+          <input type="text" id="setting-chunirec-username" class="input-field" placeholder="例：k_chunithm（空欄で連携解除）" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+        </div>
+
+        <div class="form-group">
+          <label for="setting-chunisupport-username">
+            ChuniSupport ユーザーネーム
+            <span id="badge-chunisupport-status" style="margin-left: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 4px; font-weight: bold; font-size: 0.75rem;">読み込み中...</span>
+          </label>
+          <input type="text" id="setting-chunisupport-username" class="input-field" placeholder="ChuniSupport のユーザーネーム（空欄で連携解除）" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+        </div>
+
+        <button id="btn-save-sources" type="button" class="calc-btn" style="width: 100%; border-radius: 8px; justify-content: center;">連携設定を保存する</button>
+      </section>
+
       <!-- メールアドレス（パスワード再設定用） -->
       <section class="settings-section">
         <h2>📧 メールアドレス登録</h2>
@@ -253,7 +279,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
+    <p>CHUNIFORCE Calculator &copy; 2026 &nbsp;|&nbsp; Powered by <a href="https://chunirec.net" target="_blank" rel="noopener noreferrer">chunirec API</a>, <a href="https://chunisupport.net" target="_blank" rel="noopener noreferrer">ChuniSupport API</a> &amp; <a href="https://reiwa.f5.si" target="_blank" rel="noopener noreferrer">reiwa.f5.si</a></p>
     <p class="footer-note">本ツールは CHUNITHM 公式とは無関係のファンメイドツールです</p>
   </footer>
 

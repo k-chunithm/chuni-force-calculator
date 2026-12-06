@@ -430,6 +430,140 @@ body {
   background: linear-gradient(135deg, var(--bg-card) 0%, #111830 100%);
 }
 
+/* スクリーンリーダー対応の視覚的非表示ユーティリティ */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* データ取得元セレクタ（2択セグメントラジオ） */
+.source-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 auto 1.4rem;
+  max-width: 540px;
+  width: 100%;
+}
+
+.source-legend {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.source-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1.5px solid var(--border-hi);
+  border-radius: 12px;
+}
+
+.source-item {
+  position: relative;
+  display: flex;
+}
+
+.source-option {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-block-size: 48px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-en), var(--font-ja);
+  font-size: 0.98rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.source-option:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.source-radio-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  background: rgba(8, 11, 21, 0.6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.source-radio-dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  transform: scale(0);
+  transition: transform 0.18s ease-out;
+}
+
+.source-item input[type="radio"]:checked + .source-option {
+  background: linear-gradient(135deg, #1b4f82 0%, #3a4fd4 100%);
+  border-color: rgba(0, 229, 255, 0.45);
+  color: #fff;
+  box-shadow: 0 3px 14px rgba(0, 229, 255, 0.18);
+}
+
+.source-item input[type="radio"]:checked + .source-option .source-radio-dot {
+  border-color: #fff;
+  background: transparent;
+}
+
+.source-item input[type="radio"]:checked + .source-option .source-radio-dot::after {
+  transform: scale(1);
+}
+
+.source-item input[type="radio"]:focus-visible + .source-option {
+  outline: 2px solid var(--accent3);
+  outline-offset: 2px;
+}
+
+.source-unlinked-notice {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(255, 171, 64, 0.1);
+  border: 1px solid rgba(255, 171, 64, 0.35);
+  color: var(--warning);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.source-unlinked-notice a {
+  color: var(--accent3);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 .form-row {
   display: flex;
   gap: 1rem;
@@ -967,6 +1101,7 @@ body {
 }
 
 @media (max-width: 620px) {
+  .source-option { padding: 0.55rem 0.5rem; font-size: 0.9rem; gap: 0.45rem; }
   .form-row { flex-direction: column; align-items: stretch; }
   .calc-btn { justify-content: center; }
   .cf-sep   { display: none; }

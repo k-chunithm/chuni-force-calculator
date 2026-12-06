@@ -87,14 +87,15 @@
 
   <div class="auth-wrap">
     <div class="auth-card">
-      <div class="auth-title">ログイン</div>
-      <div class="auth-subtitle">chunirecのユーザーネームとパスワードを入力してください</div>
+      <h1 class="auth-title">ログイン</h1>
+      <div class="auth-subtitle">アカウントID（または連携済みユーザーネーム）とパスワードを入力してください</div>
 
       <form id="login-form" autocomplete="on">
         <div class="auth-field">
-          <label for="username">chunirec ユーザーネーム</label>
+          <label for="username">アカウントID / ユーザーネーム</label>
           <input type="text" id="username" name="username" autocomplete="username"
-            placeholder="ユーザーネームを入力（例：k_chunithm）" spellcheck="false" />
+            autocorrect="off" autocapitalize="none" spellcheck="false"
+            placeholder="登録したユーザーネームを入力" />
         </div>
         <div class="auth-field">
           <label for="password">パスワード</label>
@@ -138,6 +139,7 @@
     // URL から next パラメータを取得（ログイン後のリダイレクト先）
     const params   = new URLSearchParams(location.search);
     const nextUser = params.get('next') || '';
+    const linkReg  = document.getElementById('link-register');
     if (nextUser) {
       document.getElementById('username').value = nextUser;
       if (linkReg) linkReg.href = `signup.html?username=${encodeURIComponent(nextUser)}`;
@@ -178,7 +180,7 @@
       try {
         const result = await login(username, password);
         if (result.ok) {
-          localStorage.setItem('cf_current_user', username);
+          localStorage.setItem('cf_current_user', result.username || username);
           showMsg('ログインしました。リダイレクト中…', false);
           const dest = 'calculator.html';
           setTimeout(() => { location.href = dest; }, 600);
