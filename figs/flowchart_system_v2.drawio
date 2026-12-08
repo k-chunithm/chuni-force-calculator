@@ -1,0 +1,270 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="システム構成" id="sysarch-v2">
+    <mxGraphModel dx="3860" dy="1282" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c63" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=26;fontStyle=1;" value="システム構成（ChuniSupport対応版）" vertex="1">
+          <mxGeometry height="45" width="500" x="650" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#f8cecc;strokeColor=#b85450;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=24;" value="フロントエンド (Cloudflare Pages: HTML / JS)" vertex="1">
+          <mxGeometry height="480" width="1760" x="20" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#ffe6cc;strokeColor=#d79b00;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=20;" value="HTMLファイル群" vertex="1">
+          <mxGeometry height="130" width="1720" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=20;" value="JSファイル群" vertex="1">
+          <mxGeometry height="270" width="1720" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=24;" value="Cloudflare Worker (chunirec-proxy)  /  CORS制御・JWT(HS256)認証" vertex="1">
+          <mxGeometry height="640" width="580" x="20" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=24;" value="Cloudflare ストレージ" vertex="1">
+          <mxGeometry height="480" width="420" x="700" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="whiteSpace=wrap;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;verticalAlign=top;align=left;spacingLeft=10;fontStyle=1;fontSize=24;" value="外部サービス / 運用基盤" vertex="1">
+          <mxGeometry height="640" width="550" x="1230" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="index.html&#xa;(トップ / 総合入口)" vertex="1">
+          <mxGeometry height="70" width="195" x="50" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="signup.html / login.html&#xa;(新規登録・ログイン)" vertex="1">
+          <mxGeometry height="70" width="195" x="265" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="calculator.html&#xa;(FORCE計算画面)" vertex="1">
+          <mxGeometry height="70" width="195" x="480" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="setting.html&#xa;(各種設定・サービス連携)" vertex="1">
+          <mxGeometry height="70" width="195" x="695" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="user/index.html&#xa;(マイページ表示)" vertex="1">
+          <mxGeometry height="70" width="195" x="910" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="user/statistics.html&#xa;(ユーザー統計)" vertex="1">
+          <mxGeometry height="70" width="195" x="1125" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="ranking.html&#xa;(ランキング画面)" vertex="1">
+          <mxGeometry height="70" width="195" x="1340" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="help/*.html / term.html&#xa;(ヘルプ・利用規約)" vertex="1">
+          <mxGeometry height="70" width="195" x="1555" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="navbar.js&#xa;(ナビ・モーダル共通)" vertex="1">
+          <mxGeometry height="80" width="195" x="50" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="auth.js&#xa;(JWT保存・ログイン/登録)" vertex="1">
+          <mxGeometry height="80" width="195" x="265" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="main.js&#xa;(計算処理・取得元切替)" vertex="1">
+          <mxGeometry height="80" width="195" x="480" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="settings.js&#xa;(設定・連携ユーザー管理)" vertex="1">
+          <mxGeometry height="80" width="195" x="695" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="user.js&#xa;(マイページ描画)" vertex="1">
+          <mxGeometry height="80" width="195" x="910" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="statistics.js&#xa;(統計描画)" vertex="1">
+          <mxGeometry height="80" width="195" x="1125" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="ranking.js&#xa;(ランキング描画)" vertex="1">
+          <mxGeometry height="80" width="195" x="1340" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="calc-charts.js&#xa;(グラフ描画)" vertex="1">
+          <mxGeometry height="80" width="195" x="1555" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="api.js&#xa;(通信・ChuniSupport/&#xa;chunirec データ正規化)" vertex="1">
+          <mxGeometry height="80" width="195" x="265" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="calc.js&#xa;(CHUNIFORCE計算ロジック)" vertex="1">
+          <mxGeometry height="80" width="195" x="480" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="render.js&#xa;(結果の画面描画)" vertex="1">
+          <mxGeometry height="80" width="195" x="695" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="image.js&#xa;(共有画像生成 / html2canvas)" vertex="1">
+          <mxGeometry height="80" width="195" x="910" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="プロキシAPI&#xa;GET /?path=…  (chunirec API中継)&#xa;GET /chunisupport/users/:username  (ChuniSupport API中継)" vertex="1">
+          <mxGeometry height="100" width="540" x="40" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="認証・設定API&#xa;POST /auth/register ・ /auth/login&#xa;POST /auth/reset-request ・ /auth/reset-password&#xa;POST /user/settings (公開設定・連携ユーザーネーム)" vertex="1">
+          <mxGeometry height="100" width="540" x="40" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="ユーザーデータ・ランキングAPI&#xa;GET / POST / DELETE /user ・ GET /users&#xa;GET /ranking ・ POST /ranking/update" vertex="1">
+          <mxGeometry height="100" width="540" x="40" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="Cron Trigger (毎時)&#xa;ランキングキャッシュ再構築" vertex="1">
+          <mxGeometry height="80" width="540" x="40" y="1030" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="ジャケット配信API&#xa;GET /jacket/:id.webp&#xa;(R2から配信 / CORS: * 固定)" vertex="1">
+          <mxGeometry height="90" width="540" x="40" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="Cloudflare D1 (chuniforce-users)&#xa;・users: アカウントID / PWハッシュ / メール&#xa;   chunirec・ChuniSupport 連携ユーザーネーム&#xa;   最新FORCE / ベスト枠・理論値枠JSON&#xa;・user_history: FORCE推移&#xa;・ranking_cache: ランキング集計" vertex="1">
+          <mxGeometry height="220" width="380" x="720" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="Cloudflare R2 (chuniforce-images)&#xa;楽曲ジャケット画像 (.webp)" vertex="1">
+          <mxGeometry height="90" width="380" x="720" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="chunirec API&#xa;records/showall・profile  (CHUNIREC_TOKEN)" vertex="1">
+          <mxGeometry height="65" width="450" x="1250" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="ChuniSupport API&#xa;GET /v1/users/:username  (Bearer CHUNISUPPORT_TOKEN)" vertex="1">
+          <mxGeometry height="65" width="450" x="1250" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="Resend&#xa;(パスワード再設定メール送信)" vertex="1">
+          <mxGeometry height="60" width="450" x="1250" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="reiwa.f5.si&#xa;chunirec_all.json (最新の譜面定数・ジャケットID)" vertex="1">
+          <mxGeometry height="70" width="450" x="1250" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="1" style="whiteSpace=wrap;strokeWidth=2;fontSize=16;" value="GitHub Actions (毎日 24:00 JST)&#xa;sync_jackets_to_r2.py&#xa;SEGA公式 music.json / CHUNITHM-NET ジャケット&#xa;→ webp変換 → R2 へアップロード" vertex="1">
+          <mxGeometry height="110" width="450" x="1250" y="1110" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=16;" value="読み込み">
+          <mxGeometry relative="1" x="-0.3333" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="147" y="210" as="sourcePoint" />
+            <mxPoint x="147" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="362" y="210" as="sourcePoint" />
+            <mxPoint x="362" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="210" as="sourcePoint" />
+            <mxPoint x="577" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="792" y="210" as="sourcePoint" />
+            <mxPoint x="792" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c45" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1007" y="210" as="sourcePoint" />
+            <mxPoint x="1007" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c46" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1222" y="210" as="sourcePoint" />
+            <mxPoint x="1222" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c47" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1437" y="210" as="sourcePoint" />
+            <mxPoint x="1437" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c48" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=16;" value="import">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="380" as="sourcePoint" />
+            <mxPoint x="362" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c49" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="380" as="sourcePoint" />
+            <mxPoint x="577" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c50" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="380" as="sourcePoint" />
+            <mxPoint x="792" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c51" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;fontSize=11;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="577" y="380" as="sourcePoint" />
+            <mxPoint x="1007" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c52" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=11;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;公開API: スコア・プロフィール取得 (GET)&lt;/font&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="540" as="sourcePoint" />
+            <mxPoint x="100" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c53" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="認証・設定・計算結果の保存(POST) / マイページ・ランキング取得 / ジャケット画像">
+          <mxGeometry relative="1" y="160" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="420" y="540" as="sourcePoint" />
+            <mxPoint x="420" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c54" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="譜面定数・ジャケットID取得 (api.js から直接 fetch)">
+          <mxGeometry relative="1" x="0.1789" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1740" y="975" />
+            </Array>
+            <mxPoint x="1740" y="540" as="sourcePoint" />
+            <mxPoint x="1700" y="975" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c55" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="ユーザーのスコア・プロフィール取得 (トークンはWorker側で付与)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="682.5" as="sourcePoint" />
+            <mxPoint x="1250" y="682.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c56" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="プレイヤー情報・全曲レコード取得">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="750" as="sourcePoint" />
+            <mxPoint x="1250" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c57" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c38" value="再設定メール送信">
+          <mxGeometry relative="1" x="0.1467" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1190" y="800" />
+              <mxPoint x="1190" y="880" />
+            </Array>
+            <mxPoint x="580" y="800" as="sourcePoint" />
+            <mxPoint x="1250" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c58" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;startArrow=classic;fontSize=16;" value="SQL R/W">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="850" as="sourcePoint" />
+            <mxPoint x="720" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c59" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;startArrow=classic;fontSize=16;" value="SQL R/W">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="950" as="sourcePoint" />
+            <mxPoint x="720" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c60" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;startArrow=classic;fontSize=16;" value="SQL R/W">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="1040" as="sourcePoint" />
+            <mxPoint x="720" y="1040" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c61" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="R2 Get">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="1175" as="sourcePoint" />
+            <mxPoint x="720" y="1175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c62" edge="1" parent="1" style="endArrow=classic;html=1;strokeWidth=2;fontSize=16;" value="S3互換API">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1250" y="1175" as="sourcePoint" />
+            <mxPoint x="1100" y="1175" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
