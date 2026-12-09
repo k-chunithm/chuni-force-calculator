@@ -186,7 +186,7 @@ function applyLinkBadge(badgeEl, linkedVal) {
 
 async function loadCurrentSettings(username, token) {
   try {
-    const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(username)}`, {
+    const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(username)}&lite=1`, {
       headers: { Authorization: 'Bearer ' + token },
       cache: 'no-cache',
     });

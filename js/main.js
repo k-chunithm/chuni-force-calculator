@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 初期表示（通信完了前の仮反映）
     applySourceSelection(activeSource, false);
     try {
-      const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(currentUser)}`, {
+      const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(currentUser)}&lite=1`, {
         headers: { Authorization: 'Bearer ' + validToken },
         cache: 'no-cache',
       });

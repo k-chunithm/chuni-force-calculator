@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (currentUser && token) {
     try {
-      const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(currentUser)}`, {
+      const res = await fetch(`${PROXY_URL}/user?name=${encodeURIComponent(currentUser)}&lite=1`, {
         headers: { Authorization: 'Bearer ' + token },
         cache: 'no-cache',
       });
